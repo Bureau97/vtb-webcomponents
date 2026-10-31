@@ -1,7 +1,9 @@
 import PubNub from 'pubnub';
 import { v4 as uuidv4 } from 'uuid';
+import dayjs from 'dayjs';
 
 import { VtbTravelPlanData } from '../models';
+import { VtbConfig } from '../utils/interfaces';
 
 export class VtbClientOptions {
   apiKey: string = 'TyMmPw.FvRODQ:NDve34aOuSR1uYPP';
@@ -9,6 +11,8 @@ export class VtbClientOptions {
 
   key: string = '';
   token: string | null = '';
+  useStub: boolean = false;
+  stubDataPath: string | null = null;
 
   parseUrl(_url: string) {
     const url = new URL(_url);
@@ -21,12 +25,20 @@ export class VtbClientOptions {
     this.key = key;
     this.token = url.searchParams.get('token');
   }
+
+  fromConfig(config: Partial<VtbConfig['client']>) {
+    if (config) {
+      this.apiKey = config.apiKey ?? this.apiKey;
+      this.origin = config.origin ?? this.origin;
+      this.useStub = config.useStub ?? this.useStub;
+      this.stubDataPath = config.stubDataPath ?? this.stubDataPath;
+    }
+  }
 }
 
 interface PubNubMessage {
   message: any; // eslint-disable-line @typescript-eslint/no-explicit-any
 }
-
 
 // a map that translates this property names
 // to the property names used in the backend
@@ -36,7 +48,6 @@ const property_mapping = {
   subtitle: 'subTitle',
 }
 
-
 export class VtbBackendClient {
   public options: VtbClientOptions;
   private pubnub: PubNub | undefined;
@@ -45,7 +56,7 @@ export class VtbBackendClient {
   constructor(options: VtbClientOptions) {
     this.options = options;
     this.uuid = uuidv4(); // generate uuid for this client
-    // this.initialize(this.options.apiKey);
+    // this.initialize(this.options.apiKey);\
   }
 
   public initialize() {
@@ -64,6 +75,40 @@ export class VtbBackendClient {
   }
 
   public async requestTravelplan(): Promise<VtbTravelPlanData> {
+    if (this.options.useStub) {
+      console.info('[vtbBackendClient] Stub requestTravelplan');
+      
+      if (this.options.stubDataPath) {
+        try {
+          const response = await fetch(this.options.stubDataPath);
+          if (!response.ok) {
+            throw new Error(`Failed to fetch stub data from ${this.options.stubDataPath}: ${response.statusText}`);
+          }
+          const result = await response.json();
+          
+          if (result && typeof result === 'object' && result.data) {
+            return result.data as VtbTravelPlanData;
+          }
+          return result as VtbTravelPlanData;
+        } catch (e) {
+          console.warn('[vtbBackendClient] Failed to load stub data from path, falling back to hardcoded stub.', e);
+        }
+      }
+
+      return {
+        title: 'Stub Travel Plan',
+        subtitle: 'Stub Subtitle',
+        start_date: dayjs(),
+        end_date: dayjs().add(7, 'day'),
+        duration: 7,
+        parties: {},
+        flight_elements: [],
+        car_rental_elements: [],
+        extra_fields: {},
+        covers: [],
+      } as VtbTravelPlanData;
+    }
+
     if (!this.pubnub) {
       throw new Error('PubNub is not initialized');
     }
@@ -125,6 +170,14 @@ export class VtbBackendClient {
     propertyName: string,
     content: string
   ) {
+    if (this.options.useStub) {
+      console.info('[vtbBackendClient] Stub saveTextChange', {
+        objectId,
+        propertyName,
+        content
+      });
+      return;
+    }
 
     // @ts-ignore
     const backendPropertyName = property_mapping[propertyName] || propertyName;

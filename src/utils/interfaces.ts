@@ -53,6 +53,8 @@ export interface VtbConfig {
   client?: {
     apiKey?: string;
     origin?: string;
+    useStub?: boolean;
+    stubDataPath?: string | null;
   };
   maps?: {
     apiKey?: string;

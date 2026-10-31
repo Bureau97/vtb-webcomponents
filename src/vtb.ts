@@ -232,6 +232,9 @@ export class Vtb {
       if (!this._client) {
         const options = new VtbClientOptions();
         options.parseUrl(window.location.href);
+        if (this._config && this._config.client) {
+          options.fromConfig(this._config.client);
+        }
         this._client = new VtbBackendClient(options);
         this._client.initialize();
 

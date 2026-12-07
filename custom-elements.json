@@ -3685,7 +3685,7 @@
               "type": {
                 "text": "'lazy' | 'eager' | undefined"
               },
-              "description": "Passed on to the image; `lazy` keeps images in closed popups from loading with the page.",
+              "description": "Passed on to the image's `loading` attribute.",
               "attribute": "loading"
             },
             {
@@ -3778,7 +3778,7 @@
               "type": {
                 "text": "'lazy' | 'eager' | undefined"
               },
-              "description": "Passed on to the image; `lazy` keeps images in closed popups from loading with the page.",
+              "description": "Passed on to the image's `loading` attribute.",
               "fieldName": "loading"
             }
           ],

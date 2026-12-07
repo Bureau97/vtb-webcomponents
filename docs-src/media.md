@@ -12,7 +12,7 @@ Het VTB Media element gedraagt zich als een HTML img element met een kanttekenin
 zichzelf daarop schaalt.
 
 Met `loading="lazy"` laadt de foto pas wanneer hij in beeld komt, zodat foto's in een popup die nog dicht is niet met de pagina meeladen. Zonder
-`loading` gedraagt het element zich als voorheen.
+`loading` laadt de foto direct.
 
 ```html
 <script src="dist/esm/components/vtb-media.js"></script>

@@ -50,7 +50,7 @@ export class VtbMediaElement extends LitElement {
   @property({type: String, attribute: 'cover-position'})
   cover_position?: string = '';
 
-  /** Passed on to the image; `lazy` keeps images in closed popups from loading with the page. */
+  /** Passed on to the image's `loading` attribute. */
   @property({type: String})
   loading?: 'lazy' | 'eager';
 

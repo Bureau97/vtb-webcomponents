@@ -30,6 +30,8 @@ export declare class VtbMediaElement extends LitElement {
     alt?: string;
     cover?: boolean;
     cover_position?: string;
+    /** Passed on to the image; `lazy` keeps images in closed popups from loading with the page. */
+    loading?: 'lazy' | 'eager';
     static styles: import("lit").CSSResult;
     private _imageStyles;
     private _applyCrop;

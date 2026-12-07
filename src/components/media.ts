@@ -50,6 +50,10 @@ export class VtbMediaElement extends LitElement {
   @property({type: String, attribute: 'cover-position'})
   cover_position?: string = '';
 
+  /** Passed on to the image; `lazy` keeps images in closed popups from loading with the page. */
+  @property({type: String})
+  loading?: 'lazy' | 'eager';
+
   static override styles = css`
     :host {
       display: inline-block;
@@ -173,6 +177,7 @@ export class VtbMediaElement extends LitElement {
           src=${src}
           style=${styleMap(imgStyle)}
           alt=${ifDefined(this.alt)}
+          loading=${ifDefined(this.loading)}
         />
       `;
     }

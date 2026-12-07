@@ -3680,6 +3680,15 @@
               "attribute": "cover-position"
             },
             {
+              "kind": "field",
+              "name": "loading",
+              "type": {
+                "text": "'lazy' | 'eager' | undefined"
+              },
+              "description": "Passed on to the image; `lazy` keeps images in closed popups from loading with the page.",
+              "attribute": "loading"
+            },
+            {
               "kind": "method",
               "name": "_imageStyles",
               "privacy": "private",
@@ -3763,6 +3772,14 @@
               },
               "default": "''",
               "fieldName": "cover_position"
+            },
+            {
+              "name": "loading",
+              "type": {
+                "text": "'lazy' | 'eager' | undefined"
+              },
+              "description": "Passed on to the image; `lazy` keeps images in closed popups from loading with the page.",
+              "fieldName": "loading"
             }
           ],
           "superclass": {

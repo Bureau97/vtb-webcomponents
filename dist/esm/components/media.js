@@ -125,6 +125,7 @@ let VtbMediaElement = class VtbMediaElement extends LitElement {
           src=${src}
           style=${styleMap(imgStyle)}
           alt=${ifDefined(this.alt)}
+          loading=${ifDefined(this.loading)}
         />
       `;
         }
@@ -163,6 +164,9 @@ __decorate([
 __decorate([
     property({ type: String, attribute: 'cover-position' })
 ], VtbMediaElement.prototype, "cover_position", void 0);
+__decorate([
+    property({ type: String })
+], VtbMediaElement.prototype, "loading", void 0);
 VtbMediaElement = __decorate([
     customElement('vtb-media')
 ], VtbMediaElement);

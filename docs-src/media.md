@@ -11,6 +11,9 @@ van foto's vanuit MediaSpirit. Door het meegeven van een "crop" eigenschap kan d
 Het VTB Media element gedraagt zich als een HTML img element met een kanttekening dat het VTB media element zich aan de bounding box houdt en
 zichzelf daarop schaalt.
 
+Met `loading="lazy"` laadt de foto pas wanneer hij in beeld komt, zodat foto's in een popup die nog dicht is niet met de pagina meeladen. Zonder
+`loading` gedraagt het element zich als voorheen.
+
 ```html
 <script src="dist/esm/components/vtb-media.js"></script>
 
